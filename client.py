@@ -16,8 +16,8 @@ class ReviewSiteClient:
         self._headers = {"X-Worker-Token": settings.worker_api_token}
 
     async def check_site(self) -> None:
-        async with httpx.AsyncClient(timeout=15.0) as client:
-            response = await client.get(f"{self._base_url}/")
+        async with httpx.AsyncClient(timeout=15.0, follow_redirects=True) as client:
+            response = await client.get(f"{self._base_url}/api/reviews")
             response.raise_for_status()
 
     async def fetch_reviews(self) -> list[RemoteReview]:

@@ -55,8 +55,9 @@ async def process_new_reviews() -> int:
             state.mark_processed(review.id)
             continue
 
-        tone = detect_tone(review.text)
+        tone = await detect_tone(review.text)
         review.tone = tone.value
+        logger.info("Review id=%s detected tone=%s", review.id, tone.value)
 
         if not state.is_notified(review.id):
             notification_sent = await send_new_review_notification(review)
